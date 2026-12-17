@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#162f38">
+<title>风过川西 · 山光版</title>
+<style>
+:root{color-scheme:dark;--amber:#ffcd72;--ink:#222922;--paper:#fff9ed;--serif:"Songti SC","STSong","Noto Serif SC","Source Han Serif SC","SimSun",serif;--edge:clamp(23px,4.65vw,105px);--safe:calc(26px + env(safe-area-inset-bottom))}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body,html{margin:0;width:100%;height:100%;overflow:hidden;background:#12292d;color:var(--paper);font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;user-select:none;touch-action:none}
+[hidden]{display:none!important}
+#view,#veil,#load,#dash,#hud,#flash{position:fixed;inset:0;width:100%;height:100%;display:block}
+#view{outline:none;cursor:grab}body.menu #view{cursor:default}#view:active{cursor:grabbing}
+#veil,#dash,#flash,#hud{pointer-events:none}#hud{transition:opacity .22s}
+#veil{background:linear-gradient(180deg,rgba(7,23,31,.5),transparent 19%,transparent 73%,rgba(8,20,23,.55));transition:opacity .5s}
+.menu #veil,.end #veil{background:linear-gradient(180deg,#06162673,transparent 23%),radial-gradient(ellipse 89% 80% at 0 100%,#06161cef,#0b1d24a3 45%,transparent 87%),linear-gradient(0deg,#07131c85,transparent 34%)}
+#dash{display:none}.cockpit #dash{display:block}.menu #dash{display:none}
+#load{z-index:100;display:grid;place-content:center;justify-items:center;background:#193439;color:#f9f5e6;letter-spacing:.12em;font-size:14px;transition:opacity .5s}
+#load b{font-family:var(--serif);font-weight:600;font-size:48px;margin-bottom:15px}
+#load i{height:2px;width:120px;margin:24px;background:#fff3;overflow:hidden}#load i:before{content:"";display:block;background:var(--amber);height:100%;animation:loading 1.4s ease-in-out infinite}
+@keyframes loading{0%{transform:translateX(-110%)}100%{transform:translateX(110%)}}
+button,a{font:inherit;color:inherit;cursor:pointer;outline-offset:5px;pointer-events:auto;touch-action:manipulation;text-decoration:none;background:transparent;border:0;padding:0}
+button:active,.primary:active{transform:scale(.965)}
+button,a,.ic,.primary,.alt{transition:background .2s,color .2s,transform .2s}
+svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linejoin:round;stroke-linecap:round;flex:none}
+.guide,.ic,.primary,.alt,.round,.identity,.top,.row,.stamp,.trip,.stats,.help,.tools,.brand{display:flex;align-items:center}
+.ic,.round,.primary,.alt{justify-content:center}
+.top{position:absolute;top:max(4.6vh,env(safe-area-inset-top));left:var(--edge);right:var(--edge);justify-content:space-between}
+.brand{gap:14px;text-shadow:0 1px 9px #0004}
+.logo{width:60px;height:43px;stroke-width:2}
+.brand b{display:block;font-size:17px;font-weight:550;letter-spacing:.23em}
+small,.latin,.stats em{font-family:"Avenir Next","Helvetica Neue",sans-serif;font-weight:500;font-style:normal;letter-spacing:.17em}
+.brand small{display:block;font-size:9px;letter-spacing:.199em;margin-top:2px}
+.tools,.row{gap:11px}
+.ic,.round{background:#14262c6b;border:1px solid #ffffff47;border-radius:50%;height:46px;width:46px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);text-shadow:0 1px 4px #0002}
+#sound{width:auto;gap:9px;border-radius:26px;font-size:13px;padding:0 17px}
+#sound svg{width:19px;height:19px}
+@media(hover:hover){.ic:hover,.round:hover,.alt:hover{background:#fff3}.primary:hover{background:#ffdc95;transform:translateY(-2px)}.way:hover{color:var(--amber)}}
+.intro{position:absolute;left:calc(var(--edge) + 1.7vw);bottom:12.6vh;animation:rise .8s cubic-bezier(.2,.76,.31,1)}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+h1,h2,p{margin:0}h1,h2{font-family:var(--serif);font-weight:700}
+h1{font-size:clamp(64px,min(8.3vw,13.1vh),173px);line-height:1.23;letter-spacing:.035em;text-shadow:0 4px 22px #0003;margin-left:-.047em}
+.stamp{background:#c84b2d;box-shadow:0 0 0 2px #c84b2d,inset 0 0 0 1px #ffe6bbdb;color:#fff4db;border-radius:4px;font-family:var(--serif);writing-mode:vertical-rl;font-size:clamp(13px,1.22vw,22px);font-weight:600;letter-spacing:.22em;padding:.38em .24em .16em;margin:0 0 .8em .62em;transform:rotate(4deg)}
+.trip{font-weight:450;letter-spacing:.16em;font-size:clamp(14px,1.24vw,21px);text-shadow:0 1px 9px #0009;gap:1em;margin:1.16em 0 2.32em .15em}
+.trip i{display:inline-block;width:2.62em;height:1px;background:#fff9;position:relative}
+.trip i:before,.trip i:after{content:"";background:var(--amber);position:absolute;border-radius:50%;width:5px;height:5px;left:-2px;top:-2px}
+.trip i:after{left:auto;right:-2px}
+.primary,.alt{gap:12px;min-width:156px;min-height:54px;padding:0 26px;border-radius:40px;font-size:16px;font-weight:550;letter-spacing:.07em}
+.primary{background:var(--amber);color:#1a271f;box-shadow:0 3px 20px #1c100917}.alt{border:1px solid #fffa;background:#19252244;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+#travelHint{position:absolute;bottom:var(--safe);right:var(--edge);font-size:12px;letter-spacing:.11em;opacity:.85;text-align:right;line-height:1.8}
+#place{font-size:clamp(19px,1.72vw,29px);font-family:var(--serif);font-weight:650;letter-spacing:.06em}
+#locale{display:flex;gap:14px;align-items:center;text-align:left;text-shadow:0 2px 8px #0008}
+#locale small{display:block;font-size:10px;margin-top:1px;color:#fff4dd;font-weight:600}
+#locale .ic{color:#ffe0a5}
+.bottom{position:absolute;bottom:calc(var(--safe) + 9px);left:var(--edge);right:var(--edge);display:flex;justify-content:space-between;align-items:flex-end;gap:22px;text-shadow:0 2px 7px #0005}
+.stats{gap:12px;align-items:baseline;font-variant-numeric:tabular-nums}
+#speed{font:400 clamp(48px,5.5vw,84px)/.98 "Avenir Next","Helvetica Neue",sans-serif;letter-spacing:-.047em}
+.stats em{font-size:13px;letter-spacing:.07em}
+#mini{display:block;margin-top:6px;font-size:12px;letter-spacing:.09em}
+#bars{height:3px;margin-top:13px;width:100%;background:#ffffff49}#bars i{display:block;width:0;background:var(--amber);height:100%}
+#auto{width:auto;padding:0 20px;border-radius:25px;gap:10px;font-size:14px;letter-spacing:.05em}
+#auto.on{background:var(--amber);color:var(--ink);text-shadow:none;border-color:var(--amber)}
+#auto.on .dot{background:#a54b1a}
+#hint,#toast{position:absolute;left:50%;transform:translateX(-50%);padding:11px 21px;background:#112327a8;color:white;border-radius:30px;font-size:13px;letter-spacing:.03em;white-space:nowrap;transition:opacity .38s;backdrop-filter:blur(12px)}
+#hint{bottom:calc(var(--safe) + 9px)}#toast{top:18%;opacity:0}
+.mapbar{position:absolute;width:min(29vw,530px);left:50%;top:calc(4.6vh + 20px);transform:translateX(-50%)}
+.track{height:2px;background:#fff8;position:relative;border-radius:1px;box-shadow:0 1px 4px #0003}
+#distance{background:#ffce78;width:0;height:2px}
+.tick,#pointer{position:absolute;top:50%;transform:translate(-50%,-50%);border-radius:50%;width:7px;height:7px;background:white}
+#pointer{background:var(--amber);outline:1px solid #44372275;box-shadow:0 0 0 5px #ffcd724d;width:11px;height:11px}
+.marker{text-align:center;position:absolute;transform:translateX(-50%);top:13px;font-size:11px;text-shadow:0 1px 4px #0009;white-space:nowrap}
+#photo{background:var(--paper);color:var(--ink)}
+#touch{position:absolute;left:var(--edge);right:var(--edge);bottom:var(--safe);display:none;justify-content:space-between}
+#touch button{touch-action:none;width:59px;height:59px;background:#14252b78;border:1px solid #ffffff54;border-radius:19px;font-size:14px}
+#touch button svg{width:27px;height:27px}
+#touch button.pressed,#touch button:last-child.pressed{color:#191e19;background:#ffcd72}
+#touch #gas{background:#ffce78de;color:#222;border:0;width:69px}
+#panel{position:fixed;inset:0;background:#0915176b;display:grid;place-items:center;z-index:10;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);touch-action:pan-y}
+.card{background:#f8f4e9;color:#263732;border-radius:24px;padding:28px 31px 24px;box-shadow:0 24px 64px #0002;width:min(438px,90vw);max-height:92dvh;overflow:auto;animation:rise .24s ease}
+.card h2{font-size:30px;letter-spacing:.05em}
+.card .ic{color:#24382e;background:#344a3e0d;border-color:#20333221;width:36px;height:36px}
+.header{justify-content:space-between;margin-bottom:18px}
+.way{border-top:1px solid #14271d24;width:100%;padding:15px 0;display:flex;align-items:center;gap:15px;text-align:left}
+.way span{font-size:17px;font-weight:600;flex:1}
+.way small{font-size:13px;font-weight:650;color:#af5629}
+.way em{font-size:13px;color:#465d52;font-style:normal}
+.way:after{content:'›';font-size:21px}
+.help{padding:14px 0 16px;font-size:13px;color:#43544e;line-height:2.05;border-top:1px solid #14271d24}
+.card p{line-height:1.95;font-size:13px;color:#465d52}
+.card .primary,.card .alt{flex:1;min-width:0;padding:0 9px;font-size:14px;min-height:44px}.card .alt{background:none;border:1px solid #233d344d}
+#photoPanel{width:min(805px,90vw);padding:15px;border-radius:15px}
+#shot{display:block;width:100%;max-height:65vh;object-fit:contain;margin-bottom:15px;user-select:auto}
+#flash{z-index:12;background:white;opacity:0}
+#ending h1{font-size:clamp(46px,min(6vw,11vh),126px)}
+#ending p{margin:1em 0 2em;font-size:clamp(14px,1.28vw,19px);line-height:1.7}
+#ending .primary,#ending .alt{min-width:113px}
+@media(max-width:1030px){.mapbar{display:none}#hint{bottom:calc(var(--safe) + 100px)}}
+@media(pointer:coarse),(max-width:680px){
+ #touch{display:flex} .bottom{bottom:calc(var(--safe) + 79px)} #hint{display:none}
+ .tools{gap:7px}.ic{width:41px;height:41px}#sound{padding:0;width:41px}.tools svg{width:20px;height:20px}
+ #sound span,#mini,#bars{display:none}#auto{padding:0 14px;font-size:13px}
+ #speed{font-size:35px}.stats{gap:6px}.stats em{font-size:10px}
+}
+@media(max-width:680px){
+ :root{--edge:5vw;--safe:calc(20px + env(safe-area-inset-bottom))}
+ .top{top:max(3.5vh,16px)}.brand{gap:8px}.brand b{font-size:14px}.brand small{font-size:7px}.logo{width:46px}
+ .intro{bottom:9.6vh;left:6.5vw}h1{font-size:15.8vw}.trip{font-size:3.56vw;margin:1em 0 1.83em;gap:.92em}.trip i{width:2.3em}
+ .primary,.alt{font-size:14px;gap:9px;min-width:0;min-height:49px;padding:0 5.1vw}
+ #travelHint{right:auto;left:6.5vw;font-size:10px;bottom:3.8vh}
+ .play #full,.play #sound span{display:none}
+ #locale{gap:8px}#locale small{font-size:8px;letter-spacing:.12em}#place{font-size:17px}
+ #ending .primary,#ending .alt{font-size:13px;padding:0 13px}
+ #ending h1{font-size:10vw}
+ .card{padding:22px}
+ #toast{font-size:12px;padding:10px 15px}
+}
+@media(max-height:530px){
+ :root{--safe:15px;--edge:4vw}
+ .top{top:16px}.intro{bottom:11vh}.trip{font-size:14px;margin:.6em 0 1.2em}h1{font-size:14vh}
+ .primary,.alt{min-height:43px;font-size:14px;min-width:128px;padding:0 16px}
+ #travelHint{font-size:10px}.bottom{bottom:calc(var(--safe) + 58px)}
+ #touch button{height:47px;width:53px}.ic,#sound{width:39px;height:39px;padding:0}#sound span{display:none}
+ #toast{top:22%}#hint{display:none}#ending p{margin:.4em 0 1em}
+}
+.cockpit #hint{opacity:0!important}
+@media(max-width:370px){#auto{padding:0 10px}.bottom .tools{gap:4px}.top{gap:9px}.primary,.alt{font-size:13px}.bottom .ic{height:38px}}
+ .cockpit #veil{background:linear-gradient(180deg,#09172957,transparent 15%,transparent 90%,#0001)}
+.cockpit .mapbar{display:none}.cockpit .bottom{justify-content:flex-end}
+@media(min-width:681px){.cockpit #dial{display:none}}
+.cockpit #toast{top:12%;font-size:12px;border-radius:4px}
+.cockpit .ic{background-color:#10192075;border-color:#fff4}
+@media(min-width:1100px){.play .top{top:3.6vh;left:3.4vw;right:3.4vw}.play .bottom{bottom:3.6vh;right:3.4vw;left:3.4vw}}
+@media(max-width:680px){.cockpit .bottom{justify-content:space-between}}
+.play .top,.play .bottom .tools,.play .mapbar,.play #dial{transition:opacity .66s ease}
+@media(hover:hover) and (pointer:fine){
+ .clearView.play .top,.clearView.play .bottom .tools,.clearView.play .mapbar,.clearView.play #dial{opacity:0;pointer-events:none}
+ .clearView.play .top *,.clearView.play .bottom .tools *{pointer-events:none}
+ .clearView.play #view{cursor:none}
+}
+@media(pointer:coarse){.cockpit .bottom{justify-content:space-between}.cockpit #dial{display:flex}}
+.cockpit #toast{top:auto;bottom:28%;background:#131f28a8;letter-spacing:.065em;box-shadow:0 3px 30px #0001}
+.cockpit .tools{gap:8px}
+.cockpit .ic{backdrop-filter:blur(8px)}
+@media(min-width:1100px){.cockpit .top .ic{height:40px}.cockpit .top .ic:not(#sound){width:40px}.cockpit .top{left:2.85vw;right:2.85vw}}
+</style><meta name="description" content="从新都桥的金秋河谷驶向塔公草原和雅拉雪山，亲自驾驶或自动巡游，沿路拍下日照金山。">
+<link rel="icon" href="data:,">
+<script defer src="./assets/three.min.js"></script>
+<script defer src="./assets/drive.js"></script>
+<link rel="preload" as="image" crossorigin="anonymous" href="./assets/valley.webp">
+<link rel="preload" as="image" crossorigin="anonymous" href="./assets/day.webp">
+<link rel="preload" as="image" crossorigin="anonymous" href="./assets/dusk.webp">
+<link rel="preload" as="image" crossorigin="anonymous" href="./assets/asphalt.webp">
+<link rel="preload" as="image" crossorigin="anonymous" href="./assets/gravel.webp">
+<link rel="preload" as="image" crossorigin="anonymous" href="./assets/grass.webp">
+<link rel="preload" as="image" crossorigin="anonymous" href="./assets/stone.webp">
+<link rel="preload" as="image" crossorigin="anonymous" href="./assets/roadnorm.jpg">
+<link rel="preload" as="image" crossorigin="anonymous" href="./assets/forest.webp">
+</head>
+<body class="menu">
+<canvas id="view"></canvas><canvas id="dash"></canvas><div id="veil"></div>
+<div id="load"><b>风过川西</b><span id="loading">正在载入沿途风景</span><i></i></div>
+<div id="hud">
+<div class="top">
+<div class="brand" id="brand">
+<svg class="logo" viewBox="0 0 68 42"><circle cx="47" cy="12" r="7" stroke="none" fill="#ffce79"/><path d="M2 33 15 17 20 22 32 4 53 32M12 33 21 24 26 29 33 18 36 22 39 19M45 22 51 17 66 33M2 38h64" /></svg>
+<div><b>川西自驾</b><small>WESTERN SICHUAN</small></div></div>
+<button id="locale" title="选择路段 / 操作说明" hidden><span class="ic" data-ico="map"></span><span><span id="place"></span><small id="timePlace"></small></span></button>
+<div class="tools">
+<button id="pause" class="ic" data-ico="pause" title="暂停或继续 · 空格" hidden></button>
+<button id="sound" class="ic" title="切换声音 · M"></button>
+<button id="full" class="ic" data-ico="full" title="全屏 · F"></button>
+</div></div>
+<div class="intro" id="intro">
+<div class="identity"><h1>风过川西</h1><span class="stamp">金秋</span></div>
+<div class="trip"><span>新都桥</span><i></i><span>塔公草原</span><i></i><span>雅拉雪山</span></div>
+<div class="row">
+<button class="primary" id="manual" data-ico="steer">亲自驾驶</button>
+<button class="alt" id="watch" data-ico="play">自动巡游</button>
+</div></div>
+<div id="travelHint">虚拟公路旅行　·　巡游约 3 分钟</div>
+<div id="playing" hidden>
+<div class="mapbar"><div class="track"><div id="distance"></div><i class="tick" style="left:0"></i><i class="tick" style="left:33.56%"></i><i class="tick" style="left:68.12%"></i><i class="tick" style="left:100%"></i><i id="pointer"></i></div>
+<span class="marker" style="left:0">新都桥</span><span class="marker" style="left:33.56%">塔公草原</span><span class="marker" style="left:68.12%">雅拉雪山</span><span class="marker" style="left:100%">观景台</span></div>
+<div id="hint"></div>
+<div class="bottom"><div id="dial"><div class="stats"><span id="speed">0</span><em>km/h</em></div><div id="bars"><i></i></div><small id="mini"></small></div>
+<div class="tools">
+<button class="ic" id="auto" title="切换自动巡游 · P"></button>
+<button class="ic" id="angleBtn" data-ico="view" title="切换视角 · C"></button>
+<button class="ic" id="photo" data-ico="camera" title="拍明信片 · 空格暂停，按 X 拍照"></button>
+</div></div>
+<div id="touch">
+<div class="row"><button data-key="ArrowLeft" data-ico="left" aria-label="左转"></button><button data-key="ArrowRight" data-ico="right" aria-label="右转"></button></div>
+<div class="row"><button data-key="ArrowDown">刹车</button><button id="gas" data-key="ArrowUp">油门</button></div></div>
+</div>
+<div class="intro" hidden id="ending"><h1>日照金山</h1><p id="last"></p><div class="row"><button class="primary" id="finalPic" data-ico="camera">拍张照</button><button id="restart" class="alt" data-ico="again">再走一遍</button></div></div>
+<div id="toast" role="status"></div>
+</div>
+<div id="panel" hidden>
+<section id="guide" class="card" hidden>
+<div class="row header"><h2>沿途停靠</h2><button data-ico="close" class="ic close" title="返回"></button></div>
+<div id="ways"></div>
+<div class="help">↑ 加速　↓ 刹车　← → 转向　空格 暂停<br>C 切换视角　P 自动巡游　X 拍照<br>拖动画面环顾四周，双击回正视角。<br>移动鼠标可唤回按钮。地形和里程为艺术化模拟。</div>
+<div class="row"><button class="alt" id="home">回到首页</button><button class="primary close">返回旅程</button></div>
+</section>
+<section id="photoPanel" class="card" hidden><img id="shot" alt="川西自驾旅行明信片"><div class="row">
+<button class="alt close">返回旅程</button><a class="primary" id="save" data-ico="save" download>保存明信片</a></div></section>
+</div><div id="flash"></div>
+<script>
+window.addEventListener('error',e=>{if(!window.ready){window.problem=true;document.getElementById('loading').textContent='请用支持 WebGL 的 Chrome 或 Safari 打开';}})
+</script>
+</body></html>
